@@ -23,6 +23,11 @@ cpp/PannsLive/out/
 .vs/
 # el modelo de trabajo no se sube desde Models/; el que va al repo está en bin/Models/
 cpp/PannsLive/Models/*.onnx
+# Projucer (PannsLive.jucer): JUCE y ONNX Runtime locales y archivos generados
+cpp/PannsLive/JUCE/
+cpp/PannsLive/ThirdParty/
+cpp/PannsLive/Builds/
+cpp/PannsLive/JuceLibraryCode/
 # salidas de la app
 cpp/PannsLive/**/Logs/
 cpp/PannsLive/Recordings/

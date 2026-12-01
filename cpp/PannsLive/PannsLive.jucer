@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<JUCERPROJECT id="Pn5Lv8" name="PANNs Live" projectType="guiapp" useAppConfig="0"
+              addUsingNamespaceToJuceHeader="1" jucerFormatVersion="1" version="0.2.0"
+              companyName="JuanCamilo2399" cppLanguageStandard="17"
+              headerPath="../../ThirdParty/onnxruntime/include;../../../../ASIOSDK/common">
+  <MAINGROUP id="Pk3Qm1" name="PANNs Live">
+    <GROUP id="{9B1E7C42-3A5D-4F8E-A1B2-6C7D8E9F0A11}" name="Source">
+      <GROUP id="{4C2D8E53-6B7A-4D1F-9E3C-2A5B7C9D1E22}" name="AudioEngine">
+        <FILE id="Ae7Hx2" name="AudioEngine.h" compile="0" resource="0" file="Source/AudioEngine/AudioEngine.h"/>
+        <FILE id="Dm4Kt9" name="DeviceManager.h" compile="0" resource="0" file="Source/AudioEngine/DeviceManager.h"/>
+      </GROUP>
+      <GROUP id="{7E3F9A64-8C1B-4E2D-B5A6-3D8E1F2A4B33}" name="PannsLive">
+        <FILE id="Pf2Wq6" name="PannsAudioFifo.h" compile="0" resource="0" file="Source/PannsLive/PannsAudioFifo.h"/>
+        <FILE id="Pc8Rn3" name="PannsLiveComponent.cpp" compile="1" resource="0" file="Source/PannsLive/PannsLiveComponent.cpp"/>
+        <FILE id="Ph5Ly7" name="PannsLiveComponent.h" compile="0" resource="0" file="Source/PannsLive/PannsLiveComponent.h"/>
+        <FILE id="Pi1Vb4" name="PannsLiveInput.h" compile="0" resource="0" file="Source/PannsLive/PannsLiveInput.h"/>
+        <FILE id="Ps9Mz2" name="PannsSedModel.cpp" compile="1" resource="0" file="Source/PannsLive/PannsSedModel.cpp"/>
+        <FILE id="Pt6Gd8" name="PannsSedModel.h" compile="0" resource="0" file="Source/PannsLive/PannsSedModel.h"/>
+        <FILE id="Pw3Jc5" name="PannsWorker.cpp" compile="1" resource="0" file="Source/PannsLive/PannsWorker.cpp"/>
+        <FILE id="Px7Fk1" name="PannsWorker.h" compile="0" resource="0" file="Source/PannsLive/PannsWorker.h"/>
+        <FILE id="St4Ue9" name="SedEventTracker.h" compile="0" resource="0" file="Source/PannsLive/SedEventTracker.h"/>
+      </GROUP>
+      <FILE id="Mn2Cp6" name="Main.cpp" compile="1" resource="0" file="Source/Main.cpp"/>
+      <FILE id="Mc5Dr3" name="MainComponent.cpp" compile="1" resource="0" file="Source/MainComponent.cpp"/>
+      <FILE id="Mh8Es7" name="MainComponent.h" compile="0" resource="0" file="Source/MainComponent.h"/>
+    </GROUP>
+  </MAINGROUP>
+  <JUCEOPTIONS JUCE_STRICT_REFCOUNTEDPOINTER="1" JUCE_WEB_BROWSER="0" JUCE_USE_CURL="0"
+               JUCE_WASAPI="1" JUCE_DIRECTSOUND="0" JUCE_ASIO="1" JUCE_JACK="0"
+               JUCE_USE_CAMERA="1"/>
+  <EXPORTFORMATS>
+    <VS2022 targetFolder="Builds/VisualStudio2022" externalLibraries="onnxruntime.lib">
+      <CONFIGURATIONS>
+        <CONFIGURATION isDebug="1" name="Debug" targetName="PannsLive"
+                       libraryPath="../../ThirdParty/onnxruntime/lib"
+                       postbuildCommand="copy /Y &quot;$(ProjectDir)..\..\ThirdParty\onnxruntime\lib\*.dll&quot; &quot;$(OutDir)&quot;"/>
+        <CONFIGURATION isDebug="0" name="Release" targetName="PannsLive"
+                       libraryPath="../../ThirdParty/onnxruntime/lib"
+                       postbuildCommand="copy /Y &quot;$(ProjectDir)..\..\ThirdParty\onnxruntime\lib\*.dll&quot; &quot;$(OutDir)&quot;"/>
+      </CONFIGURATIONS>
+      <MODULEPATHS>
+        <MODULEPATH id="juce_audio_basics" path="JUCE/modules"/>
+        <MODULEPATH id="juce_audio_devices" path="JUCE/modules"/>
+        <MODULEPATH id="juce_audio_formats" path="JUCE/modules"/>
+        <MODULEPATH id="juce_audio_processors" path="JUCE/modules"/>
+        <MODULEPATH id="juce_audio_processors_headless" path="JUCE/modules"/>
+        <MODULEPATH id="juce_audio_utils" path="JUCE/modules"/>
+        <MODULEPATH id="juce_core" path="JUCE/modules"/>
+        <MODULEPATH id="juce_data_structures" path="JUCE/modules"/>
+        <MODULEPATH id="juce_dsp" path="JUCE/modules"/>
+        <MODULEPATH id="juce_events" path="JUCE/modules"/>
+        <MODULEPATH id="juce_graphics" path="JUCE/modules"/>
+        <MODULEPATH id="juce_gui_basics" path="JUCE/modules"/>
+        <MODULEPATH id="juce_gui_extra" path="JUCE/modules"/>
+        <MODULEPATH id="juce_video" path="JUCE/modules"/>
+      </MODULEPATHS>
+    </VS2022>
+  </EXPORTFORMATS>
+  <MODULES>
+    <MODULE id="juce_audio_basics" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_audio_devices" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_audio_formats" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_audio_processors" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_audio_processors_headless" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_audio_utils" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_core" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_data_structures" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_dsp" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_events" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_graphics" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_gui_basics" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_gui_extra" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_video" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+  </MODULES>
+</JUCERPROJECT>
