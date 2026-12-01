@@ -22,6 +22,11 @@ public:
         m_states.assign(static_cast<size_t>(numClasses), ClassState{});
     }
 
+    void setEnabledClasses(const std::vector<bool>& enabled)
+    {
+        m_enabled = enabled;
+    }
+
     void setThreshold(float threshold) { m_threshold = threshold; }
 
     void reset()
@@ -36,6 +41,9 @@ public:
 
         for (int c = 0; c < static_cast<int>(m_states.size()); ++c)
         {
+            if (!m_enabled.empty() && !m_enabled[static_cast<size_t>(c)])
+                continue;
+
             auto& s = m_states[static_cast<size_t>(c)];
             const float p = probs[c];
 
@@ -126,6 +134,7 @@ private:
 
     std::vector<ClassState> m_states;
     std::atomic<float> m_threshold{ 0.15f };
+    std::vector<bool> m_enabled;
     int m_minDurationFrames = 10;
     int m_mergeGapFrames = 5;
 };

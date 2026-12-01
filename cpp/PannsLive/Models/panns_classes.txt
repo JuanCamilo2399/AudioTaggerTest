@@ -1,0 +1,17 @@
+# maquina
+Mechanisms
+Gears
+Whir
+Clicking
+Engine
+Light engine (high frequency)
+Hum
+Vibration
+# humano
+Speech
+Male speech, man speaking
+Female speech, woman speaking
+Breathing
+Cough
+Sneeze
+Walk, footsteps

@@ -17,7 +17,7 @@ PannsWorker::~PannsWorker()
     stop();
 }
 
-bool PannsWorker::loadModel(const juce::File& modelFile, const juce::File& labelsFile, juce::String& errorMessage)
+bool PannsWorker::loadModel(const juce::File& modelFile, const juce::File& labelsFile, const juce::File& classesFile, juce::String& errorMessage)
 {
     stop();
 
@@ -38,10 +38,52 @@ bool PannsWorker::loadModel(const juce::File& modelFile, const juce::File& label
         return false;
     }
 
+    std::vector<bool> enabled(PannsSedModel::numClasses, true);
+    juce::StringArray groups;
+    for (int i = 0; i < PannsSedModel::numClasses; ++i)
+        groups.add({});
+
+    if (classesFile.existsAsFile())
+    {
+        std::fill(enabled.begin(), enabled.end(), false);
+        juce::StringArray lines;
+        classesFile.readLines(lines);
+        juce::String currentGroup;
+
+        for (auto line : lines)
+        {
+            line = line.trim();
+
+            if (line.isEmpty())
+                continue;
+
+            if (line.startsWithChar('#'))
+            {
+                currentGroup = line.substring(1).trim();
+                continue;
+            }
+
+            const int index = labels.indexOf(line, true);
+
+            if (index < 0)
+            {
+                errorMessage = "Unknown class in " + classesFile.getFileName() + ": " + line;
+                return false;
+            }
+
+            enabled[static_cast<size_t>(index)] = true;
+            groups.set(index, currentGroup);
+        }
+    }
+
     if (!m_model.load(modelFile, errorMessage))
         return false;
 
     m_labels = labels;
+    m_enabled = enabled;
+    m_groups = groups;
+    m_tracker.setEnabledClasses(enabled);
+
     return true;
 }
 
@@ -242,7 +284,11 @@ void PannsWorker::runWindow(juce::int64 windowEnd)
         m_tracker.pushFrame(probs, baseFrame + k, closed);
 
         for (int c = 0; c < PannsSedModel::numClasses; ++c)
-            peaks[static_cast<size_t>(c)] = juce::jmax(peaks[static_cast<size_t>(c)], probs[c]);
+        {
+            if (m_enabled[static_cast<size_t>(c)])
+                peaks[static_cast<size_t>(c)] = juce::jmax(peaks[static_cast<size_t>(c)], 
+                    probs[c]);
+        }
     }
 
     m_nextFrame = baseFrame + firstFrame + framesPerHop;
@@ -280,6 +326,8 @@ void PannsWorker::publish(const std::vector<SedEvent>& closed)
         PannsEvent ev;
         ev.label = juce::isPositiveAndBelow(e.classIndex, m_labels.size()) ? m_labels[e.classIndex]
                                                                            : juce::String(e.classIndex);
+        ev.group = juce::isPositiveAndBelow(e.classIndex, 
+            m_groups.size()) ? m_groups[e.classIndex] : juce::String();
         ev.startMs = startMs + e.startFrame * msPerFrame;
         ev.endMs = startMs + e.endFrame * msPerFrame;
         ev.score = e.score;

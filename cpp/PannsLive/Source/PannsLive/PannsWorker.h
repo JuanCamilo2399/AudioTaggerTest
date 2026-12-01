@@ -10,6 +10,7 @@
 struct PannsEvent
 {
     juce::String label;
+    juce::String group;
     juce::int64 startMs = 0;
     juce::int64 endMs = 0;
     float score = 0.0f;
@@ -32,7 +33,11 @@ public:
     PannsWorker();
     ~PannsWorker() override;
 
-    bool loadModel(const juce::File& modelFile, const juce::File& labelsFile, juce::String& errorMessage);
+    bool loadModel(const juce::File& modelfile,
+        const juce::File& labelsFile,
+        const juce::File& classesFile,
+        juce::String& errorMessage);
+    
     bool isModelLoaded() const { return m_model.isLoaded(); }
 
     bool start(std::shared_ptr<PannsAudioFifo> fifo, juce::String& errorMessage);
@@ -70,12 +75,16 @@ private:
     std::vector<float> m_ring;
     std::vector<float> m_window;
     std::vector<float> m_framewise;
+    std::vector<bool> m_enabled;
+    juce::StringArray m_groups;
+
     juce::int64 m_totalResampled = 0;
     juce::int64 m_nextWindowEnd = windowSamples;
     juce::int64 m_nextFrame = 0;
 
     mutable juce::CriticalSection m_outLock;
     std::vector<PannsEvent> m_events;
+    
     juce::String m_topLabels;
     juce::String m_lastError;
     std::atomic<float> m_lastInferenceMs{ 0.0f };

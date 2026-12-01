@@ -224,6 +224,7 @@ bool PannsLiveComponent::ensureModelLoaded()
 
     if (!m_worker.loadModel(modelsFolder.getChildFile("cnn14_decisionlevelmax.onnx"),
             modelsFolder.getChildFile("panns_labels.txt"),
+            modelsFolder.getChildFile("panns_classes.txt"),
             error))
     {
         m_statusLabel.setText(error, juce::dontSendNotification);
@@ -290,7 +291,9 @@ void PannsLiveComponent::appendEvents(const std::vector<PannsEvent>& events)
         const double durationSeconds = static_cast<double>(e.endMs - e.startMs) / 1000.0;
 
         appendLogLine(formatTime(e.startMs, true)
-            + "  ->  " + formatTime(e.endMs, false)
+            + "  -> " + formatTime(e.endMs, false)
+            + "  |  " + juce::String(durationSeconds, 2) + " s"
+            + "  |  " + e.group
             + "  |  " + e.label
             + "  |  " + juce::String(e.score, 2));
 
@@ -301,6 +304,7 @@ void PannsLiveComponent::appendEvents(const std::vector<PannsEvent>& events)
                    << formatTime(e.startMs, false) << ","
                    << formatTime(e.endMs, false) << ","
                    << juce::String(durationSeconds, 3) << ","
+                   << e.group << ","
                    << e.label.quoted() << ","
                    << juce::String(e.score, 3) << "\n";
             m_csv->flush();
@@ -334,7 +338,7 @@ void PannsLiveComponent::openCsvLog()
         return;
     }
 
-    *m_csv << "date,start_time,end_time,duration_s,label,score\n";
+    *m_csv << "date,start_time,end_time,duration_s,group,label,score\n";
     m_csv->flush();
     appendLogLine("CSV: " + file.getFullPathName());
 }
