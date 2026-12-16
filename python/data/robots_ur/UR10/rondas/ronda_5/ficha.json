@@ -1,0 +1,82 @@
+{
+  "robot": "UR10",
+  "toma": "ronda5",
+  "inicio": "2026-12-11T15:50:37.063-05:00",
+  "completa": true,
+  "problemas": "",
+  "notas": "",
+  "dispositivo_audio": "ASIO: Universal Audio Volt",
+  "camara": "Logi C270 HD WebCam",
+  "polyscope": "3.15.8",
+  "rtde_hz_pedida": 125.0,
+  "rtde_filas": 23200,
+  "rtde_huecos": 0,
+  "rtde_mayor_intervalo_s": 0.00800000000072,
+  "rtde_no_disponibles": "",
+  "pc_s_por_s_de_robot": 0.999945721160951,
+  "fs": 48000.0,
+  "fs_medida_con_reloj_pc": 47998.01519247252,
+  "audio_muestras": 8907776,
+  "microfonos": [
+    {
+      "numero": 1,
+      "archivo": "audio_dbx.wav",
+      "entrada": 1,
+      "modelo": "dbx",
+      "ganancia": "",
+      "pico_dbfs": -13.539134979248047,
+      "saturadas": 0,
+      "tonos": [
+        {
+          "enviado_s": 0.810666666666667,
+          "oido_s": 0.837833333333333,
+          "retraso_ms": 27.166666666666668
+        },
+        {
+          "enviado_s": 184.768,
+          "oido_s": 184.79516666666666,
+          "retraso_ms": 27.166666666666668
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "archivo": "audio_earthworks.wav",
+      "entrada": 2,
+      "modelo": "Earthworks M30",
+      "ganancia": "",
+      "pico_dbfs": -4.047554969787598,
+      "saturadas": 0,
+      "tonos": [
+        {
+          "enviado_s": 0.810666666666667,
+          "oido_s": 0.8338125,
+          "retraso_ms": 23.145833333333332
+        },
+        {
+          "enviado_s": 184.768,
+          "oido_s": 184.79114583333333,
+          "retraso_ms": 23.145833333333332
+        }
+      ]
+    }
+  ],
+  "latencia_entrada_muestras": 584,
+  "latencia_salida_muestras": 408,
+  "destellos": [
+    {
+      "pc_time": 443592.7422942,
+      "retraso_ms": null
+    },
+    {
+      "pc_time": 443776.7202502,
+      "retraso_ms": null
+    }
+  ],
+  "retraso_camara_ms": 64.0,
+  "retraso_camara_origen": "fijo",
+  "retraso_destello_medido_ms": null,
+  "avisos": "",
+  "video_cuadros": 5569,
+  "video_tamano": "640x480"
+}

@@ -1,0 +1,82 @@
+{
+  "robot": "UR30",
+  "toma": "manual",
+  "inicio": "2026-12-11T17:36:56.412-05:00",
+  "completa": true,
+  "problemas": "",
+  "notas": "",
+  "dispositivo_audio": "ASIO: Universal Audio Volt",
+  "camara": "Logi C270 HD WebCam",
+  "polyscope": "",
+  "rtde_hz_pedida": 0.0,
+  "rtde_filas": 0,
+  "rtde_huecos": 0,
+  "rtde_mayor_intervalo_s": 0.0,
+  "rtde_no_disponibles": "",
+  "pc_s_por_s_de_robot": null,
+  "fs": 48000.0,
+  "fs_medida_con_reloj_pc": 47997.991091722855,
+  "audio_muestras": 1957376,
+  "microfonos": [
+    {
+      "numero": 1,
+      "archivo": "audio_dbx.wav",
+      "entrada": 1,
+      "modelo": "dbx",
+      "ganancia": "",
+      "pico_dbfs": -23.40806770324707,
+      "saturadas": 0,
+      "tonos": [
+        {
+          "enviado_s": 0.821333333333333,
+          "oido_s": 0.8470625,
+          "retraso_ms": 25.729166666666668
+        },
+        {
+          "enviado_s": 39.968,
+          "oido_s": 39.99372916666667,
+          "retraso_ms": 25.729166666666668
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "archivo": "audio_earthworks.wav",
+      "entrada": 2,
+      "modelo": "Earthworks M30",
+      "ganancia": "",
+      "pico_dbfs": -10.675846099853516,
+      "saturadas": 0,
+      "tonos": [
+        {
+          "enviado_s": 0.821333333333333,
+          "oido_s": 0.844604166666667,
+          "retraso_ms": 23.270833333333332
+        },
+        {
+          "enviado_s": 39.968,
+          "oido_s": 39.99127083333333,
+          "retraso_ms": 23.270833333333332
+        }
+      ]
+    }
+  ],
+  "latencia_entrada_muestras": 584,
+  "latencia_salida_muestras": 408,
+  "destellos": [
+    {
+      "pc_time": 449971.7812906,
+      "retraso_ms": 146.05109998956323
+    },
+    {
+      "pc_time": 450010.936442,
+      "retraso_ms": 61.08820001827553
+    }
+  ],
+  "retraso_camara_ms": 64.0,
+  "retraso_camara_origen": "fijo",
+  "retraso_destello_medido_ms": 103.56965000391938,
+  "avisos": "",
+  "video_cuadros": 610,
+  "video_tamano": "640x480"
+}

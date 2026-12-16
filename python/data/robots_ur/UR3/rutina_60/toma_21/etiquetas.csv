@@ -1,0 +1,8 @@
+muestra,articulacion,velocidad_grados_s,fase,desde_grados,hasta_grados,audio_inicio_s,audio_fin_s,robot_inicio,robot_fin,cuadro_inicio,cuadro_fin
+1,hombro,60.3,movimiento,-90.0,-43.5,3.2757,4.8435,5642.456,5644.024,100,147
+2,hombro,60.3,movimiento,-43.5,-89.2,5.1955,6.8673,5644.376,5646.048,157,207
+3,codo,60.4,movimiento,-0.6,-65.8,7.3153,9.1311,5646.496,5648.312,221,276
+4,codo,60.7,movimiento,-65.8,2.5,9.6590,11.5468,5648.840,5650.728,291,348
+5,muneca1,60.6,movimiento,-90.0,-3.5,11.9628,14.2425,5651.144,5653.424,360,429
+6,muneca2,60.6,movimiento,0.0,-90.0,14.7385,16.9862,5653.920,5656.168,444,511
+7,muneca2,60.7,movimiento,-90.0,95.6,17.4822,21.3297,5656.664,5660.512,526,641

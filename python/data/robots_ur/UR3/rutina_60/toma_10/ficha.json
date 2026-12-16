@@ -1,0 +1,82 @@
+{
+  "robot": "UR3",
+  "toma": "manual",
+  "inicio": "2026-12-11T12:23:02.963-05:00",
+  "completa": true,
+  "problemas": "",
+  "notas": "",
+  "dispositivo_audio": "ASIO: Universal Audio Volt",
+  "camara": "Logi C270 HD WebCam",
+  "polyscope": "3.15.8",
+  "rtde_hz_pedida": 125.0,
+  "rtde_filas": 2984,
+  "rtde_huecos": 0,
+  "rtde_mayor_intervalo_s": 0.00800000000072,
+  "rtde_no_disponibles": "",
+  "pc_s_por_s_de_robot": 0.99993843080684,
+  "fs": 48000.0,
+  "fs_medida_con_reloj_pc": 47998.039153429396,
+  "audio_muestras": 1146368,
+  "microfonos": [
+    {
+      "numero": 1,
+      "archivo": "audio_dbx.wav",
+      "entrada": 1,
+      "modelo": "dbx",
+      "ganancia": "",
+      "pico_dbfs": -19.685909271240234,
+      "saturadas": 0,
+      "tonos": [
+        {
+          "enviado_s": 0.821333333333333,
+          "oido_s": 0.84675,
+          "retraso_ms": 25.416666666666668
+        },
+        {
+          "enviado_s": 23.061333333333334,
+          "oido_s": 23.08675,
+          "retraso_ms": 25.416666666666668
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "archivo": "audio_earthworks.wav",
+      "entrada": 2,
+      "modelo": "Earthworks M30",
+      "ganancia": "",
+      "pico_dbfs": -24.476869583129883,
+      "saturadas": 0,
+      "tonos": [
+        {
+          "enviado_s": 0.821333333333333,
+          "oido_s": 0.845895833333333,
+          "retraso_ms": 24.5625
+        },
+        {
+          "enviado_s": 23.061333333333334,
+          "oido_s": 23.085895833333332,
+          "retraso_ms": 24.5625
+        }
+      ]
+    }
+  ],
+  "latencia_entrada_muestras": 584,
+  "latencia_salida_muestras": 408,
+  "destellos": [
+    {
+      "pc_time": 431139.0187129,
+      "retraso_ms": null
+    },
+    {
+      "pc_time": 431161.2635004,
+      "retraso_ms": null
+    }
+  ],
+  "retraso_camara_ms": 64.0,
+  "retraso_camara_origen": "fijo",
+  "retraso_destello_medido_ms": null,
+  "avisos": "",
+  "video_cuadros": 717,
+  "video_tamano": "640x480"
+}

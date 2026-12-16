@@ -1,0 +1,82 @@
+{
+  "robot": "UR3",
+  "toma": "manual",
+  "inicio": "2026-12-11T12:19:51.123-05:00",
+  "completa": true,
+  "problemas": "",
+  "notas": "",
+  "dispositivo_audio": "ASIO: Universal Audio Volt",
+  "camara": "Logi C270 HD WebCam",
+  "polyscope": "3.15.8",
+  "rtde_hz_pedida": 125.0,
+  "rtde_filas": 2980,
+  "rtde_huecos": 0,
+  "rtde_mayor_intervalo_s": 0.00800000000072,
+  "rtde_no_disponibles": "",
+  "pc_s_por_s_de_robot": 0.999926041105825,
+  "fs": 48000.0,
+  "fs_medida_con_reloj_pc": 47998.179702523994,
+  "audio_muestras": 1144320,
+  "microfonos": [
+    {
+      "numero": 1,
+      "archivo": "audio_dbx.wav",
+      "entrada": 1,
+      "modelo": "dbx",
+      "ganancia": "",
+      "pico_dbfs": -20.02753257751465,
+      "saturadas": 0,
+      "tonos": [
+        {
+          "enviado_s": 0.821333333333333,
+          "oido_s": 0.84675,
+          "retraso_ms": 25.416666666666668
+        },
+        {
+          "enviado_s": 23.029333333333334,
+          "oido_s": 23.054645833333332,
+          "retraso_ms": 25.3125
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "archivo": "audio_earthworks.wav",
+      "entrada": 2,
+      "modelo": "Earthworks M30",
+      "ganancia": "",
+      "pico_dbfs": -23.202991485595703,
+      "saturadas": 0,
+      "tonos": [
+        {
+          "enviado_s": 0.821333333333333,
+          "oido_s": 0.8449375,
+          "retraso_ms": 23.604166666666668
+        },
+        {
+          "enviado_s": 23.029333333333334,
+          "oido_s": 23.0529375,
+          "retraso_ms": 23.604166666666668
+        }
+      ]
+    }
+  ],
+  "latencia_entrada_muestras": 584,
+  "latencia_salida_muestras": 408,
+  "destellos": [
+    {
+      "pc_time": 430947.2123227,
+      "retraso_ms": null
+    },
+    {
+      "pc_time": 430969.422217,
+      "retraso_ms": null
+    }
+  ],
+  "retraso_camara_ms": 64.0,
+  "retraso_camara_origen": "fijo",
+  "retraso_destello_medido_ms": null,
+  "avisos": "",
+  "video_cuadros": 715,
+  "video_tamano": "640x480"
+}
