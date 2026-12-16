@@ -1,6 +1,6 @@
 # Grabaciones de los robots UR3, UR10 y UR30
 
-Audio de dos micrófonos y telemetría de tres brazos colaborativos de Universal Robots, grabados el 11 de diciembre de 2026 en dos laboratorios: el UR3 y el UR30 en AIA, y el UR10 en Colivri. Son 53 tomas, unos 47 minutos.
+Audio de dos micrófonos y telemetría de tres brazos colaborativos de Universal Robots, grabados el 11 de diciembre de 2026 en dos laboratorios: el UR3 y el UR30 en AIA, y el UR10 en Colivri. Son 51 tomas, unos 46 minutos.
 
 ## Dónde están los datos
 
@@ -12,7 +12,6 @@ Los audios, la telemetría y los videos están en Google Drive: https://drive.go
 | Google Drive, `robots_ur/` | Carpeta completa con la data obtenida de las grabaciones de los robots |
 | Google Drive, `videos_robots_ur/` | Un MP4 por toma, con el nombre de la toma: el de `UR3/rondas/ronda_1` es `UR3_rondas_ronda_1.mp4` |
 
-Para usar los datos, descarga `robots_ur/` de Drive y ponla en `python/data/robots_ur/`. Las rutas de `clips.csv` parten de esa carpeta.
 
 ## Qué hay
 1
@@ -130,17 +129,6 @@ Columnas de `etiquetas.csv`:
 
 **`clips.csv`** tiene 2684 filas y reúne las etiquetas de todas las tomas. Cada fila es un pedazo de un WAV: dice en qué archivo está, en qué segundo empieza y termina, qué se movía y a qué partición pertenece. No hay un WAV por clip. El mismo movimiento sale dos veces, una por micrófono, con el mismo `clip_id`.
 
-## División de los datos
-
-La división es por rondas completas, para que una misma toma nunca quede en dos grupos:
-
-| Partición | Rondas del UR3 y del UR10 |
-|---|---|
-| `entrenamiento` | 1, 2 y 3 |
-| `validacion` | 4 |
-| `prueba` | 5 |
-
-La columna `pliegue` (1 a 5) sirve para rotar las rondas en validación cruzada. Los demás conjuntos no tienen partición asignada.
 
 ## Antes de usar los datos
 
