@@ -14,11 +14,11 @@ Los audios, la telemetría y los videos están en Google Drive: https://drive.go
 
 
 ## Qué hay
-1
+
 | Robot | Carpeta | Tomas | Duración | Contenido |
 |---|---|---|---|---|
 | UR3 | `rondas/` | 5 | 8,9 min | 5 articulaciones, una a la vez, a 20, 30 y 45 °/s |
-| UR3 | `rutina_60/` | 27 | 11,1 min | La misma rutina de 7 movimientos a 60 °/s |
+| UR3 | `rutina_60/` | 25 | 10,3 min | La misma rutina de 7 movimientos a 60 °/s |
 | UR3 | `pick_place/` | 1 | 1,3 min | 9 ciclos simulados, sin objeto |
 | UR3 | `herramienta/` | 1 | 0,7 min | Brazo quieto; la herramienta se enciende y se apaga 9 veces |
 | UR10 | `rondas/` | 5 | 15,5 min | 5 articulaciones, una a la vez, a 20, 30 y 45 °/s |
@@ -36,7 +36,7 @@ robots_ur/
 
   UR3/
     rondas/ronda_1 … ronda_5/
-    rutina_60/toma_01 … toma_27/
+    rutina_60/toma_03 … toma_27/
     pick_place/
     herramienta/
   UR10/
@@ -49,13 +49,13 @@ robots_ur/
     Fondo Colivri/
 ```
 
-Las tomas de los UR3 y UR10 traen:
+Cada toma del UR3, el UR10 y el UR30 trae:
 
 | Archivo | Contenido |
 |---|---|
 | `audio_dbx.wav` | Micrófono 1. WAV mono, 48 kHz, 24 bits, sin procesar |
 | `audio_earthworks.wav` | Micrófono 2, con el mismo formato y las mismas muestras |
-| `rtde.csv` | Telemetría del robot a 125 Hz (UR3 y UR10) |
+| `rtde.csv` | Telemetría del robot a 125 Hz (solo UR3 y UR10) |
 | `etiquetas.csv` | Inicio y fin de cada movimiento |
 | `ficha.json` | Datos de la toma que guardó el programa de grabación, con los nombres de archivo y los micrófonos actualizados |
 
@@ -125,12 +125,12 @@ Columnas de `etiquetas.csv`:
 
 ## Tablas generales
 
-**`tomas.csv`** tiene 51 filas, una por grabación: carpeta, robot, hora, duración, número de micrófonos, si tiene telemetría, partición y el nombre original de la grabación.
+**`tomas.csv`** tiene 51 filas, una por grabación: carpeta, robot, hora, duración, número de micrófonos, si tiene telemetría y el nombre original de la grabación.
 
-**`clips.csv`** tiene 2684 filas y reúne las etiquetas de todas las tomas. Cada fila es un pedazo de un WAV: dice en qué archivo está, en qué segundo empieza y termina, qué se movía y a qué partición pertenece. No hay un WAV por clip. El mismo movimiento sale dos veces, una por micrófono, con el mismo `clip_id`.
+**`clips.csv`** tiene 2684 filas y reúne las etiquetas de todas las tomas. Cada fila es un pedazo de un WAV: dice en qué archivo está, en qué segundo empieza y termina y qué se movía. No hay un WAV por clip. El mismo movimiento sale dos veces, una por micrófono, con el mismo `clip_id`.
 
 
 ## Antes de usar los datos
 
-- **Tonos:** cada toma tiene un tono puro al inicio y otro al final, para sincronizar con audio, telemetria y video.
+- **Tonos:** cada toma tiene un barrido de frecuencia al inicio y otro al final, para sincronizar con audio, telemetria y video.
 - **Duración:** cada articulación tarda distinto en moverse.

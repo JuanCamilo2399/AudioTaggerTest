@@ -56,7 +56,7 @@ def get_channel_with_higher_energy(data: np.ndarray) -> np.ndarray:
     return data[:, int(np.argmax(energies))]
 
 
-def load_wav_16k_mono(filepath, desired_sample_rate=16_000):
+def load_wav_fs_mono(filepath, desired_sample_rate=16_000):
     """Lee un wav y lo devuelve como (16000, forma de onda float32 mono en [-1, 1])."""
     sr, wav = wavfile.read(filepath)
     wav = from_data_to_float32(wav)
